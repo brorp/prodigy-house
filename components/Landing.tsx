@@ -1,20 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { faqs, groupedProjects, routes, type RouteKey } from "@/lib/content";
+import { routes, type RouteKey } from "@/lib/content";
 import { DISPLAY_NUMBER } from "@/lib/whatsapp";
 import { Composer } from "./Composer";
 import { Consent } from "./Consent";
 import { Contact, Cta, StickyBar } from "./Contact";
-import { OrderDemo } from "./demos/OrderDemo";
-import { PartnerDemo } from "./demos/PartnerDemo";
-import { ProductDemo } from "./demos/ProductDemo";
-import { StairDemo } from "./demos/StairDemo";
-import { Race } from "./Race";
-import { Services } from "./Services";
-import { Stairs } from "./Stairs";
-import { Work } from "./Work";
-
-const heroDemos = { umum: StairDemo, sistem: OrderDemo, website: ProductDemo, partner: PartnerDemo };
+import { Denah } from "./Denah";
+import { Rooms } from "./Rooms";
+import { Ruko } from "./Ruko";
+import { Struk } from "./Struk";
 
 export function routeMetadata(route: RouteKey): Metadata {
   const { title, lead, path } = routes[route];
@@ -37,22 +31,22 @@ function Logo() {
 
 export function Landing({ route }: { route: RouteKey }) {
   const content = routes[route];
-  const HeroDemo = heroDemos[route];
 
   return (
     <Contact route={route} defaultTopic={content.topic}>
       <a className="skip" href="#isi">Langsung ke isi</a>
+      <Ruko route={route} />
 
-      <div className="hero dark">
-        <header className="wrap header">
-          <Logo />
-          <nav aria-label="Navigasi utama">
-            <a className="link" href="#karya">Karya</a>
-            <a className="link" href="#diskusi">Diskusi proyek</a>
-          </nav>
-        </header>
-        <main id="isi" className="wrap hero-grid">
-          <div className="hero-copy">
+      <main id="isi">
+        <section className="hero" data-stop>
+          <header className="wrap header">
+            <Logo />
+            <nav aria-label="Navigasi utama">
+              <a className="link" href="#karya">Karya</a>
+              <a className="link" href="#diskusi">Diskusi proyek</a>
+            </nav>
+          </header>
+          <div className="wrap hero-copy">
             <p className="eyebrow">PRODIGY HOUSE&nbsp;&nbsp; / &nbsp;&nbsp;CREATIVE SOFTWARE HOUSE</p>
             <h1 aria-label={content.h1}>
               {content.h1.split(" ").map((word, i) => (
@@ -67,67 +61,40 @@ export function Landing({ route }: { route: RouteKey }) {
               <a className="link" href="#karya">Lihat contoh proyek</a>
             </div>
           </div>
-          <HeroDemo />
-        </main>
-      </div>
+        </section>
 
-      <Stairs to="ivory" />
-
-      <section className="origin wrap" aria-labelledby="asal">
-        <h2 id="asal">Dibangun dari pengalaman <mark className="sweep">mengelola bisnis sendiri.</mark></h2>
-        <p className="lead">
-          Ryan Pratama, founder Prodigy House, mengelola bisnis produk fisik dan langganan digital. Itu sebabnya kami
-          mulai dengan bertanya siapa yang akan memakai sistem ini dan pekerjaan apa yang paling menyita waktunya.
-        </p>
-      </section>
-
-      <Work groups={groupedProjects(content.first)} openFirst={content.first[0]} />
-      <Services order={content.services} />
-
-      <Stairs to="charcoal" />
-      <Race />
-      <Stairs to="ivory" flip />
-
-      <section className="wrap section" aria-labelledby="biaya">
-        <h2 id="biaya">Anda tahu apa yang dibayar.</h2>
-        <ol className="steps">
-          <li>Ceritakan kendalanya.</li>
-          <li>Sepakati fitur, biaya, dan jadwal.</li>
-          <li>Coba bersama tim, lalu luncurkan.</li>
-        </ol>
-        <p className="lead">
-          Biaya proyek dan biaya rutin seperti hosting dirinci terpisah. Dukungan setelah peluncuran mengikuti kesepakatan.
-        </p>
-        <div className="faq">
-          {faqs.map(({ q, a }) => (
-            <details key={q}>
-              <summary>{q}<i className="plus" aria-hidden="true" /></summary>
-              <p>{a}</p>
-            </details>
-          ))}
-        </div>
-      </section>
-
-      <Stairs to="charcoal" flip />
-
-      <div className="dark" data-closing>
-        <Composer />
-        <Consent />
-        <footer className="wrap footer">
-          <Logo />
-          <div>
-            <p>Ryan Pratama, founder</p>
-            <p>WhatsApp {DISPLAY_NUMBER}</p>
+        <section className="origin" data-stop aria-labelledby="asal">
+          <div className="wrap" data-copy>
+            <h2 id="asal">Dibangun dari pengalaman mengelola bisnis sendiri.</h2>
+            <p className="lead">Ryan Pratama, founder Prodigy House, mengelola bisnis produk fisik dan langganan digital.</p>
           </div>
-          <details>
-            <summary>Privasi<i className="plus" aria-hidden="true" /></summary>
-            <p>
-              Halaman ini tidak menyimpan isi pesan Anda. Proyek yang terakhir dibuka dan pilihan izin statistik hanya
-              tersimpan di perangkat Anda. Pesan baru terkirim setelah Anda menekan kirim di WhatsApp.
-            </p>
-          </details>
-        </footer>
-      </div>
+        </section>
+
+        <Rooms floors={content.floors} first={content.first} />
+        <Denah order={content.services} />
+        <Struk />
+
+        <div className="closing" data-stop data-closing>
+          <Composer />
+          <div className="ground">
+            <Consent />
+            <footer className="wrap footer">
+              <Logo />
+              <div>
+                <p>Ryan Pratama, founder</p>
+                <p>WhatsApp {DISPLAY_NUMBER}</p>
+              </div>
+              <details>
+                <summary>Privasi<i className="plus" aria-hidden="true" /></summary>
+                <p>
+                  Halaman ini tidak menyimpan isi pesan Anda. Pintu proyek yang pernah dibuka dan pilihan izin statistik
+                  hanya tersimpan di perangkat Anda. Pesan baru terkirim setelah Anda menekan kirim di WhatsApp.
+                </p>
+              </details>
+            </footer>
+          </div>
+        </div>
+      </main>
 
       <StickyBar label={content.cta} />
     </Contact>

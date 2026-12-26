@@ -1,3 +1,5 @@
+import type { RoomId } from "./ruko.ts";
+
 export type RouteKey = "umum" | "sistem" | "website" | "partner";
 export type Topic = "proyek digital" | "sistem operasional" | "website" | "partner pengembangan";
 export type ServiceId = "pelanggan" | "penjualan" | "berulang" | "produk";
@@ -11,8 +13,10 @@ export type RouteContent = {
   lead: string;
   cta: string;
   topic: Topic;
-  /** Grup dan proyek yang tampil lebih dulu. Proyek pertama terbuka saat halaman dimuat. */
-  first: ProjectId[];
+  /** Urutan lantai dari atas ke bawah. Lantai pertama terlihat terbuka di hero. */
+  floors: RoomId[];
+  /** Pintu yang terbuka lebih dulu di lantai karya. */
+  first: ProjectId;
   services: ServiceId[];
 };
 
@@ -24,7 +28,8 @@ export const routes: Record<RouteKey, RouteContent> = {
     lead: "Dari website sampai sistem internal, kami bantu Anda membangun yang dibutuhkan tanpa harus merekrut tim engineer sendiri.",
     cta: "Tanya estimasi biaya",
     topic: "proyek digital",
-    first: ["plcrm"],
+    floors: ["etalase", "admin", "sales", "gudang", "karya"],
+    first: "plcrm",
     services: ["pelanggan", "penjualan", "berulang", "produk"],
   },
   sistem: {
@@ -34,7 +39,8 @@ export const routes: Record<RouteKey, RouteContent> = {
     lead: "Hubungkan pesanan, stok, dan laporan dalam satu alur. Kami buat sistem sesuai cara tim Anda bekerja, dari POS sampai bot WhatsApp.",
     cta: "Ceritakan alur kerja saya",
     topic: "sistem operasional",
-    first: ["plcrm", "quinnco"],
+    floors: ["admin", "gudang", "sales", "etalase", "karya"],
+    first: "plcrm",
     services: ["penjualan", "berulang", "pelanggan", "produk"],
   },
   website: {
@@ -44,7 +50,8 @@ export const routes: Record<RouteKey, RouteContent> = {
     lead: "Kami buat landing page dan website yang menjelaskan produk, menjawab keraguan, lalu mengarahkan pengunjung ke WhatsApp.",
     cta: "Bahas website saya",
     topic: "website",
-    first: ["worthy", "quinnbot"],
+    floors: ["etalase", "gudang", "admin", "sales", "karya"],
+    first: "worthy",
     services: ["pelanggan", "produk", "berulang", "penjualan"],
   },
   partner: {
@@ -54,7 +61,8 @@ export const routes: Record<RouteKey, RouteContent> = {
     lead: "Kami bantu petakan kebutuhan, membangun fitur, dan merencanakan pemeliharaan. Prioritas dan biaya disepakati per tahap.",
     cta: "Diskusikan kebutuhan tim",
     topic: "partner pengembangan",
-    first: ["plcrm"],
+    floors: ["sales", "admin", "gudang", "etalase", "karya"],
+    first: "plcrm",
     services: ["produk", "penjualan", "berulang", "pelanggan"],
   },
 };
@@ -68,11 +76,7 @@ export type Project = {
   status: Status;
   /** Isi hanya setelah tautannya dikonfirmasi boleh tampil. */
   url?: string;
-  /** Screenshot asli, letakkan filenya di /public. Menggantikan tabel ilustrasi. */
-  media?: { src: string; alt: string; width: number; height: number };
   summary: string;
-  /** Tabel ilustrasi dengan data fiktif. Baris pertama adalah kepala tabel. */
-  table?: string[][];
 };
 
 export const projects: Project[] = [
@@ -93,12 +97,6 @@ export const projects: Project[] = [
     status: "Pengalaman lintas bisnis",
     summary:
       "Dari memilih paket sampai menanyakan cara pemesanan, pelanggan perlu jalur yang jelas dari website ke WhatsApp.",
-    table: [
-      ["Di halaman", "Yang terbawa ke chat"],
-      ["Pilih paket", "Nama paket"],
-      ["Pilih durasi", "1 atau 12 bulan"],
-      ["Tekan tanya", "Pesan sudah terisi"],
-    ],
   },
   {
     id: "quinnbot",
@@ -107,12 +105,6 @@ export const projects: Project[] = [
     category: "Katalog dan otomasi",
     status: "Pengalaman lintas bisnis",
     summary: "Daftar harga online menjadi titik awal sebelum calon pembeli melanjutkan percakapan dengan admin.",
-    table: [
-      ["Pertanyaan", "Yang menjawab"],
-      ["Berapa harganya?", "Daftar harga"],
-      ["Cara pesannya?", "Bot"],
-      ["Bisa minta khusus?", "Admin"],
-    ],
   },
   {
     id: "quiv",
@@ -122,12 +114,6 @@ export const projects: Project[] = [
     status: "Pengalaman lintas bisnis",
     summary:
       "Barang yang dititipkan ke barbershop perlu ditelusuri per mitra agar tim tahu apa yang terjual dan apa yang masih tersedia.",
-    table: [
-      ["Mitra", "Dititip", "Terjual", "Sisa"],
-      ["Barbershop A", "24", "15", "9"],
-      ["Barbershop B", "12", "4", "8"],
-      ["Barbershop C", "18", "18", "0"],
-    ],
   },
   {
     id: "slpzy",
@@ -137,12 +123,6 @@ export const projects: Project[] = [
     status: "Pengalaman lintas bisnis",
     summary:
       "Untuk satu set bedding, pilihan warna, ukuran, dan tinggi kasur menentukan stok mana yang harus dicek.",
-    table: [
-      ["Warna", "Ukuran", "Tinggi", "Stok"],
-      ["Mocha", "160 × 200", "25 cm", "Ada"],
-      ["Mocha", "160 × 200", "35 cm", "Habis"],
-      ["Mocha", "180 × 200", "35 cm", "Ada"],
-    ],
   },
   {
     id: "meta",
@@ -151,12 +131,6 @@ export const projects: Project[] = [
     category: "Pengalaman konten digital",
     status: "Pengalaman lintas bisnis",
     summary: "Pertanyaan pelanggan membantu menentukan urutan informasi di halaman produk.",
-    table: [
-      ["Sering ditanya di chat", "Posisi di halaman"],
-      ["Isi dan ukuran", "Paling atas"],
-      ["Cara menyimpan", "Setelah foto"],
-      ["Lama pengiriman", "Dekat tombol pesan"],
-    ],
   },
   {
     id: "tpc",
@@ -166,12 +140,6 @@ export const projects: Project[] = [
     status: "Pengalaman lintas bisnis",
     summary:
       "Katalog dan materi visual perlu konsisten agar pelanggan dan admin merujuk pada informasi yang sama.",
-    table: [
-      ["Satu sumber", "Dipakai di"],
-      ["Nama dan varian", "Katalog, chat admin"],
-      ["Foto produk", "Katalog, materi visual"],
-      ["Harga", "Katalog, chat admin"],
-    ],
   },
   {
     id: "quinnco",
@@ -181,20 +149,11 @@ export const projects: Project[] = [
     status: "Rancangan",
     summary:
       "Rancangan ruang kerja lintas brand dengan laporan keuangan terpusat dan alur stok atau perpanjangan langganan yang berbeda untuk setiap usaha.",
-    table: [
-      ["Tim", "Yang dipantau", "Laporan"],
-      ["Produk fisik", "Stok, barang titipan", "Terpusat"],
-      ["Langganan digital", "Waktu perpanjangan", "Terpusat"],
-    ],
   },
 ];
 
-/** Proyek yang tampil, dikelompokkan menurut status. Grup dan proyek pilihan rute didahulukan. */
-export function groupedProjects(first: ProjectId[]) {
-  const rank = (p: Project) => (first.includes(p.id) ? first.indexOf(p.id) : first.length);
-  const sorted = projects.filter((p) => p.visible).sort((a, b) => rank(a) - rank(b));
-  return [...Map.groupBy(sorted, (p) => p.status)];
-}
+/** Proyek yang tampil, satu pintu per proyek. `slot` adalah posisi aslinya di daftar. */
+export const doors = projects.map((project, slot) => ({ ...project, slot })).filter((p) => p.visible);
 
 export type Service = { id: ServiceId; title: string; items: string[]; keywords: string[]; topic: Topic };
 

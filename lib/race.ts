@@ -39,3 +39,13 @@ export const race: Record<Rule, Record<Payment, RaceStep[]>> = {
     ],
   },
 };
+
+/** Posisi troli dan barang di scene 3D untuk satu langkah. */
+export function raceScene(step: RaceStep | undefined) {
+  if (!step) return { a: 0, b: 0, owner: "" as const, sold: false };
+  const sold = step.stock === "0";
+  const held = step.stock === "Ditahan";
+  const owner = sold || held ? (step.b === "Lunas" || step.b === "Dapat giliran" ? "b" as const : "a" as const) : ("" as const);
+  const near = (mine: "a" | "b") => (!owner || owner === mine ? 1 : 0.15);
+  return { a: step.a === "Gagal bayar" ? 0.15 : near("a"), b: near("b"), owner, sold };
+}

@@ -15,12 +15,12 @@ export function Composer() {
   const shownIssue = issue && (touched || issue.blocking) ? issue : null;
 
   return (
-    <section id="diskusi" className="wrap section composer" aria-labelledby="penutup">
+    <section id="diskusi" className="wrap composer" aria-labelledby="penutup">
       <div>
         <h2 id="penutup">Apa yang paling menyita waktu tim Anda?</h2>
         <p className="lead">Kirim satu contoh lewat WhatsApp. Kami bantu petakan langkah pertama dan estimasi biayanya.</p>
       </div>
-      <div className="compose">
+      <div className="panel">
         <fieldset>
           <legend>Yang ingin dibahas</legend>
           <div className="choices">

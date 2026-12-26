@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { groupedProjects, routes } from "../lib/content.ts";
+import { doors, routes } from "../lib/content.ts";
+import { race, raceScene } from "../lib/race.ts";
 import { searchServices } from "../lib/search.ts";
 import { cleanUtm } from "../lib/track.ts";
 import { buildMessage, checkProblem, parseNumber, whatsappUrl } from "../lib/whatsapp.ts";
@@ -40,7 +41,17 @@ test("utm disaring", () => {
   assert.deepEqual(cleanUtm("?utm_source=ig&utm_medium=<script>&fbclid=1"), { utm_source: "ig" });
 });
 
-test("proyek pilihan rute tampil pertama", () => {
-  assert.equal(groupedProjects(routes.website.first)[0][1][0].id, "worthy");
-  assert.deepEqual(groupedProjects(routes.sistem.first).map(([s]) => s), ["Pengembangan", "Rancangan", "Pengalaman lintas bisnis"]);
+test("tiap rute punya lima lantai dan pintu pertama yang tampil", () => {
+  for (const { floors, first } of Object.values(routes)) {
+    assert.deepEqual([...floors].sort(), ["admin", "etalase", "gudang", "karya", "sales"]);
+    assert.ok(doors.some((d) => d.id === first));
+  }
+});
+
+test("barang terakhir hanya berpindah ke satu pembeli", () => {
+  const end = (steps: (typeof race)["tahan"]["gagal"]) => raceScene(steps.at(-1));
+  assert.deepEqual(end(race.tahan.berhasil), { a: 1, b: 0.15, owner: "a", sold: true });
+  assert.deepEqual(end(race.tahan.gagal), { a: 0.15, b: 1, owner: "b", sold: false });
+  assert.deepEqual(end(race.bayar.gagal), { a: 0.15, b: 1, owner: "b", sold: true });
+  assert.equal(raceScene(race.bayar.berhasil[1]).owner, "");
 });

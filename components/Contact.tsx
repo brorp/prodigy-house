@@ -110,7 +110,7 @@ export function StickyBar({ label }: { label: string }) {
   }, []);
 
   return (
-    <div className="sticky dark" data-shown={shown} inert={!shown}>
+    <div className="sticky" data-shown={shown} inert={!shown}>
       <div className="wrap">
         <p>Software sesuai bisnis. Biaya sesuai kebutuhan.</p>
         <Cta placement="sticky">{label}</Cta>

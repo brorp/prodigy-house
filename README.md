@@ -1,13 +1,22 @@
 # Prodigy House
 
-Landing page iklan berbahasa Indonesia. Next.js App Router, diekspor sebagai halaman statis, tanpa backend.
+Landing page iklan berbahasa Indonesia berbentuk ruko 3D. Menggulir halaman berarti turun dari atap ke lantai demi lantai, mengikuti satu order. Next.js App Router, diekspor sebagai halaman statis, tanpa backend. Scene 3D memakai Three.js.
 
-| Rute | Untuk iklan | Peraga di hero |
+| Rute | Untuk iklan | Lantai teratas |
 | --- | --- | --- |
-| `/` | Umum | Tangga enam tahap PLCRM |
-| `/sistem` | 01 Operasional | Satu order memperbarui stok dan laporan |
-| `/website` | 02 Website, 04 AI | Halaman produk dengan varian |
-| `/partner` | 03 Partner teknologi | Satu fitur dari prioritas ke uji tim |
+| `/` | Umum | Etalase: sprei dengan warna dan ukuran |
+| `/sistem` | 01 Operasional | Meja admin: satu input ke tiga layar |
+| `/website` | 02 Website, 04 AI | Etalase |
+| `/partner` | 03 Partner teknologi | Ruang sales: enam langkah PLCRM |
+
+Urutan lantai per rute diatur di `floors` dalam `lib/content.ts`.
+
+## Di mana letaknya
+
+- `lib/ruko.ts`: seluruh scene 3D. Setiap elemen `[data-stop]` di halaman adalah satu perhentian kamera.
+- `lib/world.ts`: jembatan dari tombol di halaman ke scene.
+- `components/Rooms.tsx`: teks dan kontrol tiap lantai.
+- `public/ruko/`: gambar diam yang tampil sebelum scene siap, dan di browser tanpa WebGL. Buat ulang tangkapan layarnya kalau bentuk ruko berubah.
 
 ## Menjalankan
 
@@ -31,11 +40,7 @@ Salin `.env.example` menjadi `.env.local`, isi, lalu build ulang.
 
 ## Menyaring proyek
 
-Semua proyek ada di `projects` dalam `lib/content.ts`. Ubah `visible` menjadi `false` untuk menyembunyikan. `url` dan `media` kosong sampai Anda mengonfirmasi tautan dan gambarnya. Urutan proyek dan layanan per rute diatur di `routes` pada file yang sama.
-
-## Memasang aset asli
-
-Letakkan gambar di `public/`, lalu isi `media: { src, alt, width, height }` pada proyeknya. Gambar menggantikan tabel ilustrasi. Logo memakai `public/PH-Matte-cut-persegi-5cm.webp`.
+Semua proyek ada di `projects` dalam `lib/content.ts`. Ubah `visible` menjadi `false` untuk menyembunyikan. Pintunya ikut hilang dari ruko. `url` kosong sampai Anda mengonfirmasi tautannya. Proyek baru memerlukan benda di balik pintunya, tambahkan di `trinkets` dalam `lib/ruko.ts`.
 
 ## Menyalakan tracking
 
